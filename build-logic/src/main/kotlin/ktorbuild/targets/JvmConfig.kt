@@ -32,6 +32,8 @@ internal fun Project.configureJvm() {
                 implementation(libs.kotlin.test.junit5)
                 implementation(libs.junit)
                 implementation(libs.kotlinx.coroutines.debug)
+                implementation(project(":ktor-shared:ktor-test-base"))
+
             }
         }
     }

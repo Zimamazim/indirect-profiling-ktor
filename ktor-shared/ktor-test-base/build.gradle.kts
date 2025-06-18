@@ -20,6 +20,9 @@ kotlin {
             api(libs.kotlin.test.junit5)
             api(libs.junit)
             api(libs.kotlinx.coroutines.debug)
+
+            api("org.junit.platform:junit-platform-engine:1.12.1")
+            api("org.junit.jupiter:junit-jupiter-engine:5.12.1")
         }
     }
 }

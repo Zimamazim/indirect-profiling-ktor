@@ -10,6 +10,7 @@ import ktorbuild.internal.gradle.maybeNamed
 import ktorbuild.targets.*
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest
 
 plugins {
     id("ktorbuild.base")
@@ -66,3 +67,9 @@ if (targets.hasNative) {
 
 setupTrain()
 if (ktorBuild.isCI.get()) configureTestTasksOnCi()
+
+tasks.withType<KotlinJvmTest>().configureEach {
+    forkEvery = 1
+    jvmArgs =
+        listOf("-agentpath:/usr/lib/libasyncProfiler.so=start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html")
+}
