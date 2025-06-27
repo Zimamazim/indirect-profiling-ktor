@@ -10,6 +10,7 @@ import ktorbuild.internal.gradle.maybeNamed
 import ktorbuild.targets.*
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeHostTest
 
 plugins {
     id("ktorbuild.base")
@@ -66,3 +67,8 @@ if (targets.hasNative) {
 
 setupTrain()
 if (ktorBuild.isCI.get()) configureTestTasksOnCi()
+tasks.withType<KotlinNativeHostTest>().configureEach {
+    args += listOf("--ktest_repeat=10")
+    environment += "LD_PRELOAD" to "/usr/lib/libasyncProfiler.so"
+    environment += "ASPROF_COMMAND" to "start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html"
+}
