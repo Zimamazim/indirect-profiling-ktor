@@ -11,6 +11,7 @@ import ktorbuild.targets.*
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 import org.jetbrains.kotlin.gradle.targets.jvm.tasks.KotlinJvmTest
+import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeHostTest
 
 plugins {
     id("ktorbuild.base")
@@ -72,4 +73,10 @@ tasks.withType<KotlinJvmTest>().configureEach {
     forkEvery = 1
     jvmArgs =
         listOf("-agentpath:/usr/lib/libasyncProfiler.so=start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html")
+}
+
+tasks.withType<KotlinNativeHostTest>().configureEach {
+    args += listOf("--ktest_repeat=10")
+    environment += "LD_PRELOAD" to "/usr/lib/libasyncProfiler.so"
+    environment += "ASPROF_COMMAND" to "start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html"
 }
