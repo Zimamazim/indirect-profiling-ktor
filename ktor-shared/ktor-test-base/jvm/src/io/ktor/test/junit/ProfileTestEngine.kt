@@ -61,7 +61,7 @@ class ProfileTestEngine : TestEngine {
             request.configurationParameters,
             request.outputDirectoryProvider,
         )
-        repeat(1_000) {
+        repeat(System.getenv("TEST_ITERATIONS").toInt()) {
             jupiterEngine.execute(modifiedRequest)
         }
         for ((descriptor, outcome) in modifiedExecutionListener.outcomeMap) {

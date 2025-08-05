@@ -33,6 +33,7 @@ kotlin {
 
     applyHierarchyTemplate(KtorTargets.hierarchyTemplate)
     addTargets(ktorBuild.targets)
+
 }
 
 val targets = ktorBuild.targets
@@ -70,13 +71,12 @@ setupTrain()
 if (ktorBuild.isCI.get()) configureTestTasksOnCi()
 
 tasks.withType<KotlinJvmTest>().configureEach {
-    forkEvery = 1
-    jvmArgs =
-        listOf("-agentpath:/usr/lib/libasyncProfiler.so=start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html")
+    outputs.upToDateWhen { false }
+    jvmArgs("-agentpath:/usr/lib/libasyncProfiler.so=${System.getenv("ASPROF_COMMAND")}")
 }
 
 tasks.withType<KotlinNativeHostTest>().configureEach {
-    args += listOf("--ktest_repeat=10")
+    outputs.upToDateWhen { false }
+    args += listOf("--ktest_repeat=${System.getenv("TEST_ITERATIONS")}")
     environment += "LD_PRELOAD" to "/usr/lib/libasyncProfiler.so"
-    environment += "ASPROF_COMMAND" to "start,event=cpu,file=/home/Martin.Zimen/profiler_output/%p.html"
 }
