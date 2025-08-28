@@ -139,3 +139,5 @@ include(":ktor-shared:ktor-sse")
 include(":ktor-shared:ktor-test-base")
 include(":ktor-java-modules-test")
 include(":ktor-dokka")
+
+include(":benchmarks")
