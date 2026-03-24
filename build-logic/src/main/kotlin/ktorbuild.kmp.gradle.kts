@@ -72,7 +72,7 @@ if (ktorBuild.isCI.get()) configureTestTasksOnCi()
 
 tasks.withType<KotlinJvmTest>().configureEach {
     outputs.upToDateWhen { false }
-    jvmArgs("-agentpath:/usr/lib/libasyncProfiler.so=${System.getenv("ASPROF_COMMAND")}")
+    jvmArgs("-agentpath:/opt/async-profiler/lib/libasyncProfiler.so=${System.getenv("ASPROF_COMMAND")}")
     System.getenv("JVM_ARGS")
         ?.split(" ")
         ?.filter { it.isNotEmpty() }
@@ -82,5 +82,5 @@ tasks.withType<KotlinJvmTest>().configureEach {
 tasks.withType<KotlinNativeHostTest>().configureEach {
     outputs.upToDateWhen { false }
     args += listOf("--ktest_repeat=${System.getenv("TEST_ITERATIONS")}")
-    environment += "LD_PRELOAD" to "/usr/lib/libasyncProfiler.so"
+    environment += "LD_PRELOAD" to "/opt/async-profiler/lib/libasyncProfiler.so"
 }
