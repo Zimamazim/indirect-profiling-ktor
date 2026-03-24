@@ -1,19 +1,7 @@
-# with open("test_suit.txt", "r") as fd:
-#     test_suit = eval(fd.read())
-#
 import subprocess
 import datetime
 import os
 import os.path
-#
-# os.system("rm -rf profiler_output/*")
-#
-# for module, test in test_suit:
-#     print("Profiling", test, "from", module)
-#     for platform in ("jvm", "linuxX64"):
-#         profile_cmd(["./gradlew", module + f":{platform}Test", "--tests", test],
-#                     iterations=1000,
-#                     timeout=600,)
 
 # TODO Check for sysctl settings
 # TODO Output ProfilerTestEngine confirmation to log
