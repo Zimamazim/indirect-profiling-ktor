@@ -1,19 +1,7 @@
-# with open("test_suit.txt", "r") as fd:
-#     test_suit = eval(fd.read())
-#
 import subprocess
 import datetime
 import os
 import os.path
-#
-# os.system("rm -rf profiler_output/*")
-#
-# for module, test in test_suit:
-#     print("Profiling", test, "from", module)
-#     for platform in ("jvm", "linuxX64"):
-#         profile_cmd(["./gradlew", module + f":{platform}Test", "--tests", test],
-#                     iterations=1000,
-#                     timeout=600,)
 
 # TODO Check for sysctl settings
 # TODO Output ProfilerTestEngine confirmation to log
@@ -36,7 +24,7 @@ def profile_cmd(cmd: list[str], *, iterations: int, timeout: int,
     env = {
         "TEST_ITERATIONS": str(iterations),
         "ASPROF_COMMAND": ",".join([*asprof_args, *["{}={}".format(*x) for x in asprof_kwargs.items()]]),
-        "JVM_ARGS": jvm_args
+        "MY_JVM_ARGS": jvm_args
     }
     try:
         res = subprocess.run(cmd, env=env, capture_output=True, timeout=timeout)
@@ -63,7 +51,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("-i", "--iterations", type=int, default=1000)
     parser.add_argument("-t", "--timeout", type=int, default=600)
-    parser.add_argument("-o", "--output", type=str)
+    parser.add_argument("-o", "--output", type=str, default="adhoc-measurement-%T")
     parser.add_argument("--asprof-cmd", type=str, default="start")
     parser.add_argument("--jvm-args", type=str, default="")
     parser.add_argument("--wdir", type=str, default=".")

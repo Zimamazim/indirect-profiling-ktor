@@ -73,7 +73,7 @@ if (ktorBuild.isCI.get()) configureTestTasksOnCi()
 tasks.withType<KotlinJvmTest>().configureEach {
     outputs.upToDateWhen { false }
     jvmArgs("-agentpath:/opt/async-profiler/lib/libasyncProfiler.so=${System.getenv("ASPROF_COMMAND")}")
-    System.getenv("JVM_ARGS")
+    System.getenv("MY_JVM_ARGS")
         ?.split(" ")
         ?.filter { it.isNotEmpty() }
         ?.let { jvmArgs(it) }
