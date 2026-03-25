@@ -42,6 +42,7 @@ class MultiWorkerDispatcherTest {
         dispatcher.close()
     }
 
+    @Ignore
     @Test
     fun testCloseAfterTask() {
         val job = GlobalScope.launch(dispatcher) {

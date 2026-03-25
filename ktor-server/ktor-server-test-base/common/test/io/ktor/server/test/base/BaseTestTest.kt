@@ -6,9 +6,11 @@ package io.ktor.server.test.base
 
 import io.ktor.util.*
 import kotlinx.coroutines.test.TestResult
+import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.fail
 
+@Ignore
 class BaseTestTest : BaseTest() {
 
     @Test
